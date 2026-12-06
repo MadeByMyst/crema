@@ -16,29 +16,48 @@
 
 A website for a made-up neighbourhood café, designed and built by [MadeByMyst](https://madebymyst.github.io/). It answers what a visitor wants to know, quickly: what's on the menu, what the place is like, and when it's open.
 
-## What's on the page
+## The pages
 
-- **Hero:** one warm photo, a live "Open now" status, today's special in the corner, and the original Logan'sCafe buttons
-- **Menu:** coffee, cold drinks and pastries, laid out like a printed café menu with prices
-- **Our story:** a few words from Logan, the (made-up) owner
-- **A look inside:** four photos of the café
-- **A word from a regular**
-- **Visit:** address, opening hours and whether it's open right now
+| Page | What's on it |
+|---|---|
+| `index.html` | The welcome line beside a photo, with today's special pinned on; the menu in short (point at a part to see its photo); Logan's story; a look inside; a word from a regular; and whether it's open right now |
+| `menu.html` | The full menu on a printed-style sheet, with dotted lines to the prices. A bar under the header follows you down the page and jumps between coffee, cold drinks and pastries |
+| `visit.html` | The address, a simple drawing of the street, how to get in touch, and the opening hours with today's row lit up |
+
+Every page shows "Open now" or "Closed now" in the header, worked out from your own clock. Links to the old one-page site (like `/#menu`) still work: they open the page that part now lives on.
+
+## The look
+
+- **Logan's own brand:** the palm logo, the script wordmark, the cream, espresso and amber colours, and the original Logan'sCafe button, where amber slides in from the left.
+- **Type from Google Fonts:** Young Serif for headings, Hanken Grotesk for everything else, and Monsieur La Doulaise for the wordmark and Logan's signature.
+- **Icons from Google:** a few Material Symbols, only where they say something (the address, email, hours and the street drawing).
+- No gradients, glows or blur. Status is always said in words as well as colour.
+
+## Motion
+
+Lively, but every movement has a reason, and none of it happens if you've asked your device for less motion.
+
+- The headline rises in word by word, the photo is uncovered from the bottom, and today's special is pinned on.
+- Parts of each page come up as they scroll into view; photos are uncovered as they arrive.
+- Logan's signature writes itself under the story.
+- On the menu, each dish and its dotted line follow the one before, and the line in the bar slides to the part you're reading.
+- On the visit page, the streets draw themselves and the pins drop into place.
 
 ## Simple and fast on purpose
 
 - Plain HTML, CSS and JavaScript. No frameworks, no build step.
 - Every photo is stored locally as WebP and sized for the page.
-- Works on phones, tablets and desktops, and respects "reduce motion" settings.
-- Motion is quiet: the headline slides in, sections fade up, the original Logan'sCafe buttons fill with amber on hover.
+- Works on phones, tablets and desktops, works without JavaScript, and respects "reduce motion" settings.
 
 ## Files
 
 | File | What it does |
 |---|---|
-| `index.html` | The page |
-| `styles.css` | Design tokens at the top, then each section, written mobile-first |
-| `script.js` | Mobile menu, gentle scroll effects and the opening-hours status |
+| `index.html`, `menu.html`, `visit.html` | The pages |
+| `styles.css` | Design tokens at the top, then each part, written mobile-first. All the motion is together near the end |
+| `script.js` | The opening-hours status, today's row, the menu photos on the home page, the bar on the menu page and the rise-in |
+
+The header and footer are repeated in each page, so change them in all three files. The opening hours are written in three places: the hours card on `visit.html`, the footer, and the `openingHours` list in `script.js`, so change them together.
 
 To run it locally, open `index.html` in a browser, or serve the folder:
 
@@ -51,7 +70,8 @@ python3 -m http.server
 | Asset | Source |
 |---|---|
 | Photos | [Unsplash](https://unsplash.com/) |
-| Fonts | Playfair Display, DM Sans and Monsieur La Doulaise from [Google Fonts](https://fonts.google.com/) |
+| Fonts | Young Serif, Hanken Grotesk and Monsieur La Doulaise from [Google Fonts](https://fonts.google.com/) |
+| Icons | [Material Symbols](https://fonts.google.com/icons) by Google, via Google Fonts |
 
 ---
 

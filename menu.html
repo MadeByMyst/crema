@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Menu | Logan'sCafe</title>
+    <meta name="description" content="The Logan'sCafe menu: coffee, cold drinks and pastries baked every morning, with prices. A concept business website by MadeByMyst." />
+    <meta name="theme-color" content="#f5efe6" />
+    <link rel="canonical" href="https://madebymyst.github.io/logans-cafe/menu.html" />
+
+    <!-- Link previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://madebymyst.github.io/logans-cafe/menu.html" />
+    <meta property="og:title" content="Menu | Logan'sCafe" />
+    <meta property="og:description" content="The Logan'sCafe menu: coffee, cold drinks and pastries baked every morning, with prices. A concept business website by MadeByMyst." />
+    <meta property="og:image" content="https://madebymyst.github.io/logans-cafe/assets/social-card.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="assets/favicon.ico" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+    <!-- Type (Young Serif, Hanken Grotesk, Monsieur La Doulaise) and icons (Material Symbols), from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Monsieur+La+Doulaise&family=Young+Serif&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400..600,0..1,0&icon_names=arrow_forward,location_on,mail,menu_book,schedule,train&display=block" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- HEADER: the logo, the two pages, and whether we're open right now -->
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo.webp" alt="" width="38" height="40" />
+          <span class="wordmark">Logan'sCafe</span>
+        </a>
+        <p class="status" data-open-status>Open every day</p>
+        <nav class="nav" aria-label="Pages">
+          <a href="menu.html" aria-current="page">Menu</a>
+          <a href="visit.html">Visit</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="wrap page-top">
+        <h1><span class="word"><span style="--i: 6">The</span></span> <span class="word"><span style="--i: 7">menu</span></span></h1>
+        <p class="lede">Short on purpose. Everything on it, we make well.</p>
+      </header>
+
+      <!-- jump to a part of the menu; the line follows you down the page -->
+      <nav class="cats" aria-label="Parts of the menu">
+        <div class="wrap cats-inner">
+          <a href="#coffee" data-cat="coffee">Coffee</a>
+          <a href="#cold-drinks" data-cat="cold-drinks">Cold drinks</a>
+          <a href="#pastries" data-cat="pastries">Pastries</a>
+          <span class="cats-ink" aria-hidden="true"></span>
+        </div>
+      </nav>
+
+      <div class="wrap">
+        <div class="paper">
+          <section class="course" id="coffee" aria-labelledby="coffee-title">
+            <figure class="course-photo reveal">
+              <img src="assets/menu-coffee.webp" alt="Two lattes with leaf art on a wooden table next to plants" width="700" height="1050" loading="lazy" />
+            </figure>
+            <div class="course-list">
+              <h2 id="coffee-title">Coffee</h2>
+              <p class="course-line">Four classics, made properly</p>
+              <ul class="menu-list">
+              <li>
+                <span class="item-line"><span class="item-name">Espresso</span><span class="leader" aria-hidden="true"></span><span class="item-price">$3.50</span></span>
+                <span class="item-desc">Rich and bold, from freshly ground single-origin beans.</span>
+              </li>
+              <li>
+                <span class="item-line"><span class="item-name">Americano</span><span class="leader" aria-hidden="true"></span><span class="item-price">$3.75</span></span>
+                <span class="item-desc">A double shot, lengthened with hot water.</span>
+              </li>
+              <li>
+                <span class="item-line"><span class="item-name">Flat White</span><span class="leader" aria-hidden="true"></span><span class="item-price">$4.00</span></span>
+                <span class="item-desc">Velvety microfoam over a double shot.</span>
+              </li>
+              <li>
+                <span class="item-line"><span class="item-name">Cappuccino</span><span class="leader" aria-hidden="true"></span><span class="item-price">$4.50</span></span>
+                <span class="item-desc">Silky froth and a dusting of cocoa.</span>
+              </li>
+              </ul>
+            </div>
+          </section>
+          <section class="course" id="cold-drinks" aria-labelledby="cold-drinks-title">
+            <figure class="course-photo reveal">
+              <img src="assets/menu-cold.webp" alt="A glass of iced coffee with cream swirling through it" width="700" height="467" loading="lazy" />
+            </figure>
+            <div class="course-list">
+              <h2 id="cold-drinks-title">Cold drinks</h2>
+              <p class="course-line">For the warmer days</p>
+              <ul class="menu-list">
+              <li>
+                <span class="item-line"><span class="item-name">Cold Brew</span><span class="leader" aria-hidden="true"></span><span class="item-price">$5.00</span></span>
+                <span class="item-desc">Steeped for 12 hours, served over ice.</span>
+              </li>
+              <li>
+                <span class="item-line"><span class="item-name">Iced Latte</span><span class="leader" aria-hidden="true"></span><span class="item-price">$4.75</span></span>
+                <span class="item-desc">Espresso and cold milk, poured over ice.</span>
+              </li>
+              <li>
+                <span class="item-line"><span class="item-name">Iced Matcha Latte</span><span class="leader" aria-hidden="true"></span><span class="item-price">$5.50</span></span>
+                <span class="item-desc">Ceremonial-grade matcha with oat milk.</span>
+              </li>
+              <li class="is-special">
+                <span class="item-line"><span class="item-name">Vanilla Cloud Latte</span><span class="leader" aria-hidden="true"></span><span class="item-price">$5.50</span></span>
+                <span class="item-desc"><strong>Today's special.</strong> Vanilla, espresso and cold foam.</span>
+              </li>
+              </ul>
+            </div>
+          </section>
+          <section class="course" id="pastries" aria-labelledby="pastries-title">
+            <figure class="course-photo reveal">
+              <img src="assets/menu-pastries.webp" alt="Golden croissants dusted with flour on a dark board" width="700" height="560" loading="lazy" />
+            </figure>
+            <div class="course-list">
+              <h2 id="pastries-title">Pastries</h2>
+              <p class="course-line">Baked here every morning</p>
+              <ul class="menu-list">
+              <li>
+                <span class="item-line"><span class="item-name">Butter Croissant</span><span class="leader" aria-hidden="true"></span><span class="item-price">$3.00</span></span>
+                <span class="item-desc">Flaky and golden, baked every morning.</span>
+              </li>
+              <li>
+                <span class="item-line"><span class="item-name">Pain au Chocolat</span><span class="leader" aria-hidden="true"></span><span class="item-price">$3.50</span></span>
+                <span class="item-desc">Two bars of dark chocolate in buttery layers.</span>
+              </li>
+              <li>
+                <span class="item-line"><span class="item-name">Cinnamon Roll</span><span class="leader" aria-hidden="true"></span><span class="item-price">$3.75</span></span>
+                <span class="item-desc">Soft and gooey, with cream cheese frosting.</span>
+              </li>
+              <li>
+                <span class="item-line"><span class="item-name">Almond Tart</span><span class="leader" aria-hidden="true"></span><span class="item-price">$4.25</span></span>
+                <span class="item-desc">Crisp pastry, frangipane and toasted almonds.</span>
+              </li>
+              </ul>
+            </div>
+          </section>
+          <p class="menu-note">Oat, almond and soy milk at no extra cost. Ask us what's gluten-free on the day.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="foot">
+      <div class="wrap foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="index.html">
+            <img src="assets/logo.webp" alt="" width="38" height="40" />
+            <span class="wordmark">Logan'sCafe</span>
+          </a>
+          <p>Crafted with care, served with love.</p>
+        </div>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="menu.html">Menu</a>
+          <a href="visit.html">Visit</a>
+        </nav>
+        <ul class="foot-hours" aria-label="Opening hours">
+          <li>Mon – Fri <span>7am – 9pm</span></li>
+          <li>Saturday <span>8am – 9pm</span></li>
+          <li>Sunday <span>9am – 7pm</span></li>
+        </ul>
+      </div>
+      <div class="wrap foot-bottom">
+        <p>
+          &copy; <span data-year>2026</span> Logan'sCafe. A concept project by
+          <a href="https://madebymyst.github.io/">MadeByMyst (Shahab MD)</a>.
+          Photos from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
