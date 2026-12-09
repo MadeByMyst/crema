@@ -1,32 +1,44 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Logan'sCafe | Crafted with care, served with love.</title>
-    <meta name="description" content="Logan'sCafe: rich coffee, fresh pastries and a calm corner to enjoy them in. A concept business website by MadeByMyst." />
-    <meta name="theme-color" content="#f5efe6" />
-    <link rel="canonical" href="https://madebymyst.github.io/logans-cafe/" />
+    <title>Crema | Crafted with care, served with love.</title>
+    <meta name="description" content="Crema: rich coffee, fresh pastries and a calm corner to enjoy them in. A concept business website by MadeByMyst." />
+    <meta name="theme-color" content="#f5efe6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a110a" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://madebymyst.github.io/crema/" />
+    <link rel="alternate" hreflang="ar" href="https://madebymyst.github.io/crema/ar/" />
+    <link rel="alternate" hreflang="en" href="https://madebymyst.github.io/crema/" />
+    <link rel="alternate" hreflang="x-default" href="https://madebymyst.github.io/crema/" />
 
     <!-- Link previews -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://madebymyst.github.io/logans-cafe/" />
-    <meta property="og:title" content="Logan'sCafe | Crafted with care, served with love." />
-    <meta property="og:description" content="Logan'sCafe: rich coffee, fresh pastries and a calm corner to enjoy them in. A concept business website by MadeByMyst." />
-    <meta property="og:image" content="https://madebymyst.github.io/logans-cafe/assets/social-card.jpg" />
+    <meta property="og:url" content="https://madebymyst.github.io/crema/" />
+    <meta property="og:title" content="Crema | Crafted with care, served with love." />
+    <meta property="og:description" content="Crema: rich coffee, fresh pastries and a calm corner to enjoy them in. A concept business website by MadeByMyst." />
+    <meta property="og:image" content="https://madebymyst.github.io/crema/assets/social-card.jpg" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="ar_OM" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href="assets/favicon.ico" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
-    <!-- Type (Young Serif, Hanken Grotesk, Monsieur La Doulaise) and icons (Material Symbols), from Google Fonts -->
+    <!-- Type (Young Serif, Hanken Grotesk and Monsieur La Doulaise, plus IBM Plex Sans Arabic for the one Arabic word) and icons (Material Symbols), from Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Monsieur+La+Doulaise&family=Young+Serif&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400..600,0..1,0&icon_names=arrow_forward,location_on,mail,menu_book,schedule,train&display=block" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600&text=%D8%B9%D8%B1%D8%A8%D9%8A&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400..600,0..1,0&icon_names=arrow_forward,dark_mode,light_mode,location_on,mail,menu_book,schedule,train&display=block" />
     <link rel="stylesheet" href="styles.css" />
     <script>
       document.documentElement.classList.add("js");
+      // before the first paint: the theme picked last time (shared with the dashboard)
+      try {
+        var t = localStorage.getItem("crema-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
       // links to the old one-page site (like /#menu) open the page that part now lives on
       (function () {
         var moved = { menu: "menu.html", visit: "visit.html" };
@@ -40,18 +52,22 @@
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <!-- HEADER: the logo, the two pages, and whether we're open right now -->
+    <!-- HEADER: the logo, the two pages, whether we're open right now, the theme and the language -->
     <header class="top">
       <div class="wrap top-inner">
         <a class="brand" href="index.html" aria-current="page">
           <img src="assets/logo.webp" alt="" width="38" height="40" />
-          <span class="wordmark">Logan'sCafe</span>
+          <span class="wordmark">Crema</span>
         </a>
         <p class="status" data-open-status>Open every day</p>
         <nav class="nav" aria-label="Pages">
           <a href="menu.html">Menu</a>
           <a href="visit.html">Visit</a>
         </nav>
+        <div class="tools">
+          <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch theme"><span class="i" aria-hidden="true">dark_mode</span></button>
+          <a class="lang" href="ar/index.html" hreflang="ar" lang="ar" aria-label="العربية">عربي</a>
+        </div>
       </div>
     </header>
 
@@ -79,7 +95,7 @@
             <img src="assets/hero.webp" alt="Two cups of latte with heart and leaf art, held up in a toast" width="1800" height="1200" fetchpriority="high" />
           </div>
           <aside class="ticket" aria-label="Today's special">
-            <img src="assets/menu-coffee.webp" alt="" width="700" height="1050" />
+            <img src="assets/menu-cold.webp" alt="" width="700" height="467" />
             <span>
               <span class="ticket-label">Today's special</span>
               <span class="ticket-name">Vanilla Cloud Latte</span>
@@ -127,25 +143,26 @@
         </div>
       </section>
 
-      <!-- OUR STORY, in Logan's own words -->
+      <!-- WHY CREMA: the story of the name, on espresso, signed with the wordmark -->
       <section class="story" id="story" aria-labelledby="story-title">
         <div class="wrap story-grid">
           <figure class="story-photo reveal">
             <img src="assets/story.webp" alt="Inside the café: wooden tables, green walls and plants" width="1100" height="733" loading="lazy" />
           </figure>
           <div class="story-text reveal">
-            <h2 id="story-title">Hi, I'm Logan</h2>
+            <h2 id="story-title">Why Crema?</h2>
             <p>
-              I opened this café in 2024 with one rule: nobody gets rushed. Make
-              the coffee properly, bake the pastries every morning, and let people
-              stay as long as they like.
+              Crema is the golden layer on top of a good espresso. It only shows
+              up when everything is done properly: fresh beans, the right grind,
+              a steady hand. We opened in 2024 to work that way with everything
+              we make, and to never rush anyone.
             </p>
             <p>
               Our beans come from small farms in Ethiopia, Colombia and Guatemala,
-              and we roast a fresh batch every week. If you're not sure what to
-              order, just ask. Talking about coffee is my favourite part of the job.
+              and we roast a fresh batch every week. Not sure what to order? Just
+              ask. Talking about coffee is our favourite part of the job.
             </p>
-            <p class="signature"><span>Logan</span></p>
+            <p class="signature" aria-hidden="true"><span>Crema</span></p>
           </div>
         </div>
       </section>
@@ -163,17 +180,7 @@
         </div>
       </section>
 
-      <!-- A WORD FROM A REGULAR -->
-      <section class="regular" aria-label="What a regular says">
-        <figure class="wrap quote reveal">
-          <blockquote>
-            <p>“Best espresso I've had outside of Italy, and nobody minds if you stay all afternoon.”</p>
-          </blockquote>
-          <figcaption>Alex, a regular since the week we opened</figcaption>
-        </figure>
-      </section>
-
-      <!-- TODAY -->
+      <!-- TODAY: open or closed right now, and where to find us -->
       <section class="wrap section today" aria-labelledby="today-title">
         <div class="reveal">
           <h2 id="today-title">Come say hello</h2>
@@ -196,7 +203,7 @@
         <div class="foot-brand">
           <a class="brand" href="index.html">
             <img src="assets/logo.webp" alt="" width="38" height="40" />
-            <span class="wordmark">Logan'sCafe</span>
+            <span class="wordmark">Crema</span>
           </a>
           <p>Crafted with care, served with love.</p>
         </div>
@@ -213,9 +220,9 @@
       </div>
       <div class="wrap foot-bottom">
         <p>
-          &copy; <span data-year>2026</span> Logan'sCafe. A concept project by
+          &copy; <span data-year>2026</span> Crema, a made-up café designed and built by
           <a href="https://madebymyst.github.io/">MadeByMyst (Shahab MD)</a>.
-          Photos from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>.
+          Photos from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash<span class="vh"> (opens in a new tab)</span></a>.
         </p>
       </div>
     </footer>

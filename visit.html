@@ -1,32 +1,44 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Visit | Logan'sCafe</title>
-    <meta name="description" content="Where to find Logan'sCafe, when it's open and how to get in touch. A concept business website by MadeByMyst." />
-    <meta name="theme-color" content="#f5efe6" />
-    <link rel="canonical" href="https://madebymyst.github.io/logans-cafe/visit.html" />
+    <title>Visit | Crema</title>
+    <meta name="description" content="Where to find Crema, when it's open and how to get in touch. A concept business website by MadeByMyst." />
+    <meta name="theme-color" content="#f5efe6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a110a" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://madebymyst.github.io/crema/visit.html" />
+    <link rel="alternate" hreflang="ar" href="https://madebymyst.github.io/crema/ar/visit.html" />
+    <link rel="alternate" hreflang="en" href="https://madebymyst.github.io/crema/visit.html" />
+    <link rel="alternate" hreflang="x-default" href="https://madebymyst.github.io/crema/visit.html" />
 
     <!-- Link previews -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://madebymyst.github.io/logans-cafe/visit.html" />
-    <meta property="og:title" content="Visit | Logan'sCafe" />
-    <meta property="og:description" content="Where to find Logan'sCafe, when it's open and how to get in touch. A concept business website by MadeByMyst." />
-    <meta property="og:image" content="https://madebymyst.github.io/logans-cafe/assets/social-card.jpg" />
+    <meta property="og:url" content="https://madebymyst.github.io/crema/visit.html" />
+    <meta property="og:title" content="Visit | Crema" />
+    <meta property="og:description" content="Where to find Crema, when it's open and how to get in touch. A concept business website by MadeByMyst." />
+    <meta property="og:image" content="https://madebymyst.github.io/crema/assets/social-card.jpg" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="ar_OM" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href="assets/favicon.ico" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
-    <!-- Type (Young Serif, Hanken Grotesk, Monsieur La Doulaise) and icons (Material Symbols), from Google Fonts -->
+    <!-- Type (Young Serif, Hanken Grotesk and Monsieur La Doulaise, plus IBM Plex Sans Arabic for the one Arabic word) and icons (Material Symbols), from Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Monsieur+La+Doulaise&family=Young+Serif&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400..600,0..1,0&icon_names=arrow_forward,location_on,mail,menu_book,schedule,train&display=block" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600&text=%D8%B9%D8%B1%D8%A8%D9%8A&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400..600,0..1,0&icon_names=arrow_forward,dark_mode,light_mode,location_on,mail,menu_book,schedule,train&display=block" />
     <link rel="stylesheet" href="styles.css" />
     <script>
       document.documentElement.classList.add("js");
+      // before the first paint: the theme picked last time (shared with the dashboard)
+      try {
+        var t = localStorage.getItem("crema-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
     </script>
     <script src="script.js" defer></script>
   </head>
@@ -34,25 +46,29 @@
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <!-- HEADER: the logo, the two pages, and whether we're open right now -->
+    <!-- HEADER: the logo, the two pages, whether we're open right now, the theme and the language -->
     <header class="top">
       <div class="wrap top-inner">
         <a class="brand" href="index.html">
           <img src="assets/logo.webp" alt="" width="38" height="40" />
-          <span class="wordmark">Logan'sCafe</span>
+          <span class="wordmark">Crema</span>
         </a>
         <p class="status" data-open-status>Open every day</p>
         <nav class="nav" aria-label="Pages">
           <a href="menu.html">Menu</a>
           <a href="visit.html" aria-current="page">Visit</a>
         </nav>
+        <div class="tools">
+          <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch theme"><span class="i" aria-hidden="true">dark_mode</span></button>
+          <a class="lang" href="ar/visit.html" hreflang="ar" lang="ar" aria-label="العربية">عربي</a>
+        </div>
       </div>
     </header>
 
     <main id="main">
       <div class="wrap visit">
         <div class="visit-text">
-          <h1><span class="word"><span style="--i: 8">Come</span></span> <span class="word"><span style="--i: 9">say</span></span> <span class="word"><span style="--i: 10">hello</span></span></h1>
+          <h1><span class="word"><span style="--i: 0">Come</span></span> <span class="word"><span style="--i: 1">say</span></span> <span class="word"><span style="--i: 2">hello</span></span></h1>
           <p class="lede">
             Stop by for a coffee on your way to work, or bring a book and stay.
             We're always happy to see a new face.
@@ -60,10 +76,10 @@
 
           <ul class="facts">
             <li class="reveal"><span class="i" aria-hidden="true">location_on</span><span><strong>14 Mill Lane, Old Town</strong>Two minutes from the station, opposite the bookshop.</span></li>
-            <li class="reveal"><span class="i" aria-hidden="true">mail</span><span><strong>hello@loganscafe.com</strong>Questions or a big order? Write to us.</span></li>
+            <li class="reveal"><span class="i" aria-hidden="true">mail</span><span><strong>hello@crema.example</strong>Questions or a big order? Write to us.</span></li>
           </ul>
 
-          <!-- a simple drawing of the street, not a real map -->
+          <!-- a simple drawing of the street, not a real map (not mirrored in Arabic: it's a picture) -->
           <figure class="street reveal" aria-label="A simple drawing of Mill Lane: the station at one end, the bookshop opposite the café">
             <div class="street-map">
               <svg viewBox="0 0 400 220" role="img" aria-hidden="true">
@@ -73,13 +89,14 @@
                 <path class="route" d="M58 140 H262 V112" />
               </svg>
               <span class="pin station" style="--x: 12%; --y: 64%"><span class="i" aria-hidden="true">train</span><span>Station</span></span>
-              <span class="pin cafe" style="--x: 66%; --y: 40%"><img src="assets/logo.webp" alt="" width="38" height="40" /><span>Logan'sCafe</span></span>
+              <span class="pin cafe" style="--x: 66%; --y: 40%"><img src="assets/logo.webp" alt="" width="38" height="40" /><span>Crema</span></span>
               <span class="pin shop" style="--x: 66%; --y: 86%"><span class="i" aria-hidden="true">menu_book</span><span>Bookshop</span></span>
             </div>
-            <figcaption>Mill Lane, Old Town. A drawing, not a map: Logan'sCafe is made up.</figcaption>
+            <figcaption>Mill Lane, Old Town. A drawing, not a map: Crema is made up.</figcaption>
           </figure>
         </div>
 
+        <!-- THE HOURS, on espresso, with today's row lit up -->
         <aside class="hours-card reveal" aria-labelledby="hours-title">
           <h2 id="hours-title"><span class="i" aria-hidden="true">schedule</span>Opening hours</h2>
           <p class="hours-status" data-open-status>Open every day</p>
@@ -97,7 +114,7 @@
               <dd>9am – 7pm</dd>
             </div>
           </dl>
-          <p class="concept-note">Logan'sCafe and its address are made up for a portfolio, so you won't find it on a map.</p>
+          <p class="concept-note">Crema and its address are made up for a portfolio, so you won't find it on a map.</p>
         </aside>
       </div>
     </main>
@@ -108,7 +125,7 @@
         <div class="foot-brand">
           <a class="brand" href="index.html">
             <img src="assets/logo.webp" alt="" width="38" height="40" />
-            <span class="wordmark">Logan'sCafe</span>
+            <span class="wordmark">Crema</span>
           </a>
           <p>Crafted with care, served with love.</p>
         </div>
@@ -125,9 +142,9 @@
       </div>
       <div class="wrap foot-bottom">
         <p>
-          &copy; <span data-year>2026</span> Logan'sCafe. A concept project by
+          &copy; <span data-year>2026</span> Crema, a made-up café designed and built by
           <a href="https://madebymyst.github.io/">MadeByMyst (Shahab MD)</a>.
-          Photos from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>.
+          Photos from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash<span class="vh"> (opens in a new tab)</span></a>.
         </p>
       </div>
     </footer>

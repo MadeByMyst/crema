@@ -1,9 +1,11 @@
-/* Logan'sCafe script.js
+/* Crema script.js
    Plain JavaScript, no libraries. Every page works without it; this adds
-   whether we're open right now, today's row in the opening hours, parts of the
-   page coming into view, the photos beside the menu on the home page, and the
-   bar that follows you down the menu page. Anyone who has asked their device
-   for less motion gets all of it without the movement. */
+   whether we're open right now, today's row in the opening hours, the light
+   and dark switch, parts of the page coming into view, the photos beside the
+   menu on the home page, and the bar that follows you down the menu page.
+   The same file runs the Arabic pages and the English ones (in en/): it reads
+   the language from <html lang>. Anyone who has asked their device for less
+   motion gets all of it without the movement. */
 
 (function () {
   "use strict";
@@ -12,6 +14,27 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+  const arabic = doc.lang.startsWith("ar");
+
+  /* ------------------------------------------ the words the script writes */
+
+  const words = arabic
+    ? {
+        hour: (h) => (h === 0 || h === 24 ? "12 ص" : h === 12 ? "12 م" : h < 12 ? `${h} ص` : `${h - 12} م`),
+        openUntil: (t) => `مفتوح الآن · حتى ${t}`,
+        opensAt: (t) => `مغلق الآن · نفتح الساعة ${t}`,
+        opensTomorrow: (t) => `مغلق الآن · نفتح غداً الساعة ${t}`,
+        toDark: "التبديل إلى الوضع الداكن",
+        toLight: "التبديل إلى الوضع الفاتح",
+      }
+    : {
+        hour: (h) => (h === 0 || h === 24 ? "12am" : h === 12 ? "12pm" : h < 12 ? `${h}am` : `${h - 12}pm`),
+        openUntil: (t) => `Open now · until ${t}`,
+        opensAt: (t) => `Closed now · opens at ${t}`,
+        opensTomorrow: (t) => `Closed now · opens tomorrow at ${t}`,
+        toDark: "Switch to the dark theme",
+        toLight: "Switch to the light theme",
+      };
 
   /* ------------------------------------------ a line under the header */
 
@@ -20,9 +43,64 @@
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  /* ------------------------------------------------------- light and dark
+     Follows the device until someone picks a theme. Picking the device's own
+     theme goes back to following the device. Shared with the dashboard. */
+
+  const systemLight = matchMedia("(prefers-color-scheme: light)");
+  const themeKey = "crema-theme";
+  const isLight = () => {
+    const chosen = doc.getAttribute("data-theme");
+    return chosen ? chosen === "light" : systemLight.matches;
+  };
+
+  function showTheme() {
+    const light = isLight();
+    $$("[data-theme-toggle]").forEach((button) => {
+      $(".i", button).textContent = light ? "dark_mode" : "light_mode";
+      const label = light ? words.toDark : words.toLight;
+      button.setAttribute("aria-label", label);
+      button.title = label;
+    });
+    // the phone's address bar takes the page's colour
+    const bg = getComputedStyle(document.body).backgroundColor;
+    $$('meta[name="theme-color"]').forEach((meta) => {
+      meta.dataset.system ??= meta.content;
+      meta.content = doc.hasAttribute("data-theme") ? bg : meta.dataset.system;
+    });
+  }
+
+  function toggleTheme(button) {
+    const next = isLight() ? "dark" : "light";
+    const change = () => {
+      try {
+        if ((next === "light") === systemLight.matches) {
+          doc.removeAttribute("data-theme");
+          localStorage.removeItem(themeKey);
+        } else {
+          doc.setAttribute("data-theme", next);
+          localStorage.setItem(themeKey, next);
+        }
+      } catch (e) {
+        doc.setAttribute("data-theme", next);
+      }
+      showTheme();
+    };
+    if (calm || !document.startViewTransition) change();
+    else document.startViewTransition(change);
+    button.classList.remove("turning");
+    void button.offsetWidth;
+    button.classList.add("turning");
+  }
+
+  $$("[data-theme-toggle]").forEach((button) => button.addEventListener("click", () => toggleTheme(button)));
+  systemLight.addEventListener("change", showTheme);
+  showTheme();
+
   /* ------------------- opening hours: open or closed now, and today's row */
 
-  // opening and closing hours (24h clock) for each day, Sunday first
+  // opening and closing hours (24h clock) for each day, Sunday first.
+  // Also written on visit.html and in the footer, in both languages.
   const openingHours = [
     [9, 19], // Sunday
     [7, 21], // Monday
@@ -33,23 +111,14 @@
     [8, 21], // Saturday
   ];
 
-  const formatHour = (hour) => {
-    if (hour === 12) return "12pm";
-    return hour < 12 ? `${hour}am` : `${hour - 12}pm`;
-  };
-
   function openStatus(now = new Date()) {
     const day = now.getDay();
     const time = now.getHours() + now.getMinutes() / 60;
     const [opens, closes] = openingHours[day];
-    if (time >= opens && time < closes) {
-      return { open: true, text: `Open now · until ${formatHour(closes)}` };
-    }
-    if (time < opens) {
-      return { open: false, text: `Closed now · opens at ${formatHour(opens)}` };
-    }
+    if (time >= opens && time < closes) return { open: true, text: words.openUntil(words.hour(closes)) };
+    if (time < opens) return { open: false, text: words.opensAt(words.hour(opens)) };
     const tomorrow = openingHours[(day + 1) % 7];
-    return { open: false, text: `Closed now · opens tomorrow at ${formatHour(tomorrow[0])}` };
+    return { open: false, text: words.opensTomorrow(words.hour(tomorrow[0])) };
   }
 
   function updateOpenStatus() {
@@ -100,6 +169,7 @@
         if (i === n) a.setAttribute("aria-current", "true");
         else a.removeAttribute("aria-current");
       });
+      // offsetLeft counts from the left edge in both directions, and so does the line
       const a = links[n];
       ink.style.setProperty("--x", a.offsetLeft + 14 + "px");
       ink.style.setProperty("--w", a.offsetWidth - 28 + "px");

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>القائمة | كريما</title>
+    <meta name="description" content="قائمة كريما: القهوة والمشروبات الباردة ومعجنات نخبزها كل صباح، مع الأسعار. موقع تجريبي لمقهى من تصميم MadeByMyst." />
+    <meta name="theme-color" content="#f5efe6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a110a" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://madebymyst.github.io/crema/ar/menu.html" />
+    <link rel="alternate" hreflang="ar" href="https://madebymyst.github.io/crema/ar/menu.html" />
+    <link rel="alternate" hreflang="en" href="https://madebymyst.github.io/crema/menu.html" />
+    <link rel="alternate" hreflang="x-default" href="https://madebymyst.github.io/crema/menu.html" />
+
+    <!-- Link previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://madebymyst.github.io/crema/ar/menu.html" />
+    <meta property="og:title" content="القائمة | كريما" />
+    <meta property="og:description" content="قائمة كريما: القهوة والمشروبات الباردة ومعجنات نخبزها كل صباح، مع الأسعار. موقع تجريبي لمقهى من تصميم MadeByMyst." />
+    <meta property="og:image" content="https://madebymyst.github.io/crema/assets/social-card-ar.jpg" />
+    <meta property="og:locale" content="ar_OM" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="../assets/favicon.ico" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+
+    <!-- Type (El Messiri, IBM Plex Sans Arabic and Aref Ruqaa) and icons (Material Symbols), from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=El+Messiri:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400..600,0..1,0&icon_names=arrow_forward,dark_mode,light_mode,location_on,mail,menu_book,schedule,train&display=block" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+      // before the first paint: the theme picked last time (shared with the dashboard)
+      try {
+        var t = localStorage.getItem("crema-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script src="../script.js" defer></script>
+  </head>
+
+  <body>
+    <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+    <!-- HEADER: the logo, the two pages, whether we're open right now, the theme and the language -->
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="index.html">
+          <img src="../assets/logo.webp" alt="" width="38" height="40" />
+          <span class="wordmark">كريما</span>
+        </a>
+        <p class="status" data-open-status>مفتوح كل يوم</p>
+        <nav class="nav" aria-label="الصفحات">
+          <a href="menu.html" aria-current="page">القائمة</a>
+          <a href="visit.html">زورونا</a>
+        </nav>
+        <div class="tools">
+          <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="تبديل الوضع الفاتح والداكن"><span class="i" aria-hidden="true">dark_mode</span></button>
+          <a class="lang" href="../menu.html" hreflang="en" lang="en" aria-label="English">EN</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="wrap page-top">
+        <h1><span class="word"><span style="--i: 0">القائمة</span></span></h1>
+        <p class="lede">قصيرة عن قصد. وكل ما فيها نُتقنه.</p>
+      </header>
+
+      <!-- jump to a part of the menu; the line follows you down the page -->
+      <nav class="cats" aria-label="أقسام القائمة">
+        <div class="wrap cats-inner">
+          <a href="#coffee" data-cat="coffee">القهوة</a>
+          <a href="#cold-drinks" data-cat="cold-drinks">المشروبات الباردة</a>
+          <a href="#pastries" data-cat="pastries">المعجنات</a>
+          <span class="cats-ink" aria-hidden="true"></span>
+        </div>
+      </nav>
+
+      <div class="wrap">
+        <!-- THE MENU, printed on a sheet of paper, with dotted lines to the prices -->
+        <div class="paper">
+          <section class="course" id="coffee" aria-labelledby="coffee-title">
+            <figure class="course-photo reveal">
+              <img src="../assets/menu-coffee.webp" alt="فنجانا لاتيه برسمة ورقة على طاولة خشبية بجانب نباتات" width="700" height="1050" loading="lazy" />
+            </figure>
+            <div class="course-list">
+              <h2 id="coffee-title">القهوة</h2>
+              <p class="course-line">أربعة أصناف كلاسيكية، نُعدّها كما يجب</p>
+              <ul class="menu-list">
+              <li>
+                <span class="item-line"><span class="item-name">إسبريسو</span><span class="leader" aria-hidden="true"></span><span class="item-price">$3.50</span></span>
+                <span class="item-desc">غنية وجريئة، من حبوب أحادية المصدر تُطحن طازجة.</span>
+              </li>
+              <li>
+                <span class="item-line"><span class="item-name">أمريكانو</span><span class="leader" aria-hidden="true"></span><span class="item-price">$3.75</span></span>
+                <span class="item-desc">جرعتان من الإسبريسو، مع ماء ساخن.</span>
+              </li>
+              <li>
+                <span class="item-line"><span class="item-name">فلات وايت</span><span class="leader" aria-hidden="true"></span><span class="item-price">$4.00</span></span>
+                <span class="item-desc">رغوة حليب مخملية فوق جرعتين من الإسبريسو.</span>
+              </li>
+              <li>
+                <span class="item-line"><span class="item-name">كابتشينو</span><span class="leader" aria-hidden="true"></span><span class="item-price">$4.50</span></span>
+                <span class="item-desc">رغوة ناعمة ورشّة من الكاكاو.</span>
+              </li>
+              </ul>
+            </div>
+          </section>
+          <section class="course" id="cold-drinks" aria-labelledby="cold-drinks-title">
+            <figure class="course-photo reveal">
+              <img src="../assets/menu-cold.webp" alt="كوب قهوة مثلّجة يدور فيها الحليب" width="700" height="467" loading="lazy" />
+            </figure>
+            <div class="course-list">
+              <h2 id="cold-drinks-title">المشروبات الباردة</h2>
+              <p class="course-line">للأيام الدافئة</p>
+              <ul class="menu-list">
+              <li>
+                <span class="item-line"><span class="item-name">كولد برو</span><span class="leader" aria-hidden="true"></span><span class="item-price">$5.00</span></span>
+                <span class="item-desc">منقوعة 12 ساعة، وتُقدَّم على الثلج.</span>
+              </li>
+              <li>
+                <span class="item-line"><span class="item-name">آيس لاتيه</span><span class="leader" aria-hidden="true"></span><span class="item-price">$4.75</span></span>
+                <span class="item-desc">إسبريسو وحليب بارد، يُسكبان على الثلج.</span>
+              </li>
+              <li>
+                <span class="item-line"><span class="item-name">آيس ماتشا لاتيه</span><span class="leader" aria-hidden="true"></span><span class="item-price">$5.50</span></span>
+                <span class="item-desc">ماتشا فاخرة مع حليب الشوفان.</span>
+              </li>
+              <li class="is-special">
+                <span class="item-line"><span class="item-name">لاتيه سحابة الفانيلا</span><span class="leader" aria-hidden="true"></span><span class="item-price">$5.50</span></span>
+                <span class="item-desc"><strong>مشروب اليوم.</strong> فانيلا وإسبريسو ورغوة باردة.</span>
+              </li>
+              </ul>
+            </div>
+          </section>
+          <section class="course" id="pastries" aria-labelledby="pastries-title">
+            <figure class="course-photo reveal">
+              <img src="../assets/menu-pastries.webp" alt="كرواسون ذهبي مرشوش بالدقيق على لوح داكن" width="700" height="560" loading="lazy" />
+            </figure>
+            <div class="course-list">
+              <h2 id="pastries-title">المعجنات</h2>
+              <p class="course-line">نخبزها هنا كل صباح</p>
+              <ul class="menu-list">
+              <li>
+                <span class="item-line"><span class="item-name">كرواسون بالزبدة</span><span class="leader" aria-hidden="true"></span><span class="item-price">$3.00</span></span>
+                <span class="item-desc">هشّ وذهبي، يُخبز كل صباح.</span>
+              </li>
+              <li>
+                <span class="item-line"><span class="item-name">بان أو شوكولا</span><span class="leader" aria-hidden="true"></span><span class="item-price">$3.50</span></span>
+                <span class="item-desc">قطعتان من الشوكولاتة الداكنة بين طبقات الزبدة.</span>
+              </li>
+              <li>
+                <span class="item-line"><span class="item-name">لفائف القرفة</span><span class="leader" aria-hidden="true"></span><span class="item-price">$3.75</span></span>
+                <span class="item-desc">طرية ولذيذة، مع طبقة من كريمة الجبن.</span>
+              </li>
+              <li>
+                <span class="item-line"><span class="item-name">تارت اللوز</span><span class="leader" aria-hidden="true"></span><span class="item-price">$4.25</span></span>
+                <span class="item-desc">عجينة مقرمشة وكريمة اللوز ولوز محمّص.</span>
+              </li>
+              </ul>
+            </div>
+          </section>
+          <p class="menu-note">حليب الشوفان واللوز والصويا دون أي تكلفة إضافية، واسألنا عمّا هو خالٍ من الغلوتين في يومه.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="foot">
+      <div class="wrap foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="index.html">
+            <img src="../assets/logo.webp" alt="" width="38" height="40" />
+            <span class="wordmark">كريما</span>
+          </a>
+          <p>نُحضّرها بعناية، ونقدّمها بحب.</p>
+        </div>
+        <nav class="foot-links" aria-label="روابط الصفحات">
+          <a href="index.html">الرئيسية</a>
+          <a href="menu.html">القائمة</a>
+          <a href="visit.html">زورونا</a>
+        </nav>
+        <ul class="foot-hours" aria-label="أوقات العمل">
+          <li>الاثنين – الجمعة <span>7 ص – 9 م</span></li>
+          <li>السبت <span>8 ص – 9 م</span></li>
+          <li>الأحد <span>9 ص – 7 م</span></li>
+        </ul>
+      </div>
+      <div class="wrap foot-bottom">
+        <p>
+          &copy; <span data-year>2026</span> كريما، مقهى من الخيال صمّمه وبناه
+          <a href="https://madebymyst.github.io/ar/">MadeByMyst (Shahab MD)</a>.
+          الصور من <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash<span class="vh"> (تُفتح في نافذة جديدة)</span></a>.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
